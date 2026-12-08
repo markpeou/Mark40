@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Forty in Da Nang</title>
-<meta name="description" content="Mark 40, option 2: Saigon + Da Nang, 18–26 July 2027.">
+<meta name="description" content="The other option for Mark's 40th. The group is going to Siem Reap.">
 <meta name="theme-color" content="#33502e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/mark40.css?v=2">
+<link rel="stylesheet" href="assets/mark40.css?v=5">
 </head>
 <body>
 
@@ -21,11 +21,9 @@
       <a href="#expect">The week</a>
       <a href="#stay">Stay</a>
       <a href="#cost">Cost</a>
-      <a href="#getting-there">Getting there</a>
-      <a href="#vote">Vote</a>
+      <a href="#getting-there">Visas</a>
     </nav>
-    <div class="switch" aria-label="Options"><a href="angkor.html">Option 1</a><a href="danang.html" aria-current="page">Option 2</a></div>
-    <a class="btn primary small" href="#rsvp">RSVP</a>
+    <a class="btn primary small" href="./#rsvp">RSVP</a>
   </div>
 </header>
 
@@ -33,7 +31,7 @@
   <div class="hero" data-vine="tl tr" data-vine-size="big">
     <div class="stage">
       <svg id="scene" class="scene" viewBox="0 -10 800 490" role="img" aria-label="Sunrise over the sea at Da Nang, with the Marble Mountains and a pagoda on the left, coconut palms, a string of Hoi An lanterns and a basket boat. Monkeys swing from the palms. Tap them, the bananas, a coconut, the lanterns, the boat or the sea."></svg>
-      <div class="sky-title"><p class="eyebrow">Mark 40 · Option 2</p><h1>Forty in Da Nang</h1></div>
+      <div class="sky-title"><p class="eyebrow">The other option</p><h1>Forty in Da Nang</h1></div>
     </div>
     <div class="play">
       <button class="btn small" type="button" id="toss">Toss a banana</button>
@@ -42,7 +40,8 @@
     </div>
     <div class="hero-grid">
       <div>
-        <p class="lede">Saigon street food and rooftops, then beaches, Marble Mountains and lantern-lit Hoi An.</p>
+        <p class="announce">We're going to <a href="./">Siem Reap</a>.</p>
+        <p class="lede">This was the beach option: Saigon, then Da Nang and Hoi An.</p>
         <div class="facts" id="hero-facts"></div>
       </div>
       <div>
@@ -56,8 +55,8 @@
           </div>
         </div>
         <div class="row cta">
-          <a class="btn primary" href="#vote" id="hero-cta">Vote</a>
-          <a class="btn" href="#expect">See the week</a>
+          <a class="btn primary" href="./" id="hero-cta">See the plan</a>
+          <a class="btn" href="#expect">See this week</a>
         </div>
       </div>
     </div>
@@ -83,14 +82,14 @@
       <p class="eyebrow">The destinations</p>
       <h2>Saigon, then Da Nang</h2>
     </div>
-    <figure class="quote"><p>Beaches, amazing food, Marble Mountains, lantern-lit Hoi An and relaxed coastal vibes. Plus you get to watch me sweat through my Vietnamese.</p><cite>Mark</cite></figure>
-    <div class="prose" style="margin-top:1.5rem">
+    <figure class="quote"><p>Beaches, seafood, the Marble Mountains, and lanterns in Hoi An.</p><cite>Mark</cite></figure>
+    <div class="prose">
       <h3>Saigon</h3>
       <p>Motorbikes, iced coffee and street food at all hours. Scooter food tours, rooftop bars and Bùi Viện walking street.</p>
       <h3>Da Nang and Hoi An</h3>
-      <p>Vietnam's beach city: long sandy beaches, seafood straight from the tank, and the Marble Mountains next door. Hoi An's lantern-lit old town is 45 minutes away.</p>
+      <p>Long beaches, seafood, and the Marble Mountains next door. Hoi An is 45 minutes away.</p>
     </div>
-    <div class="panel" style="margin-top:1.5rem">
+    <div class="panel">
       <dl class="kv">
         <dt>Weather</dt><dd>Dry season in Da Nang: hot, sunny, calm warm sea.</dd>
         <dt>Money</dt><dd>Dong. Cards work almost everywhere.</dd>
@@ -102,10 +101,10 @@
     <div class="sec-head">
       <p class="eyebrow">What to expect</p>
       <h2>The week, loosely</h2>
-      <p>Nothing compulsory. Explore Hoi An and around, or lie by the pool. Dinner together every night.</p>
+      <p>Nothing fixed. Hoi An, the pool, or the beach. Dinner together each night.</p>
     </div>
     <div class="days" id="days"></div>
-    <div class="panel stack" style="margin-top:1.75rem">
+    <div class="panel stack">
       <h3>Free time around Da Nang</h3>
       <div class="ideas">
         <div><b>Pool and beach</b><span>Swim early or late, nap in between.</span></div>
@@ -137,8 +136,8 @@
   <section id="cost" class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Price point</p>
-      <h2>Approx. <span data-budget="danang">A$1,400–2,500</span> each</h2>
-      <p>Approximate, per person in AUD: flights, stays, food and activities. Subject to change. Full breakdown in the FAQ.</p>
+      <h2>About <span data-budget="danang">A$1,400–2,500</span> each</h2>
+      <p>Per person, in AUD, if we had chosen this. The split is in the FAQ.</p>
     </div>
     <div class="panel stack" data-monkey="l">
       <h3>Fixed costs we know</h3>
@@ -148,14 +147,14 @@
           <tbody></tbody>
         </table>
       </div>
-      <p class="small muted">All prices approximate and subject to change. <a href="#faq">See the full breakdown</a>.</p>
+      <p class="small muted">A guide only. <a href="#faq">Full breakdown</a>.</p>
     </div>
   </section>
 
   <section id="getting-there" class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Getting there</p>
-      <h2>What to sort out</h2>
+      <h2>Before you fly</h2>
     </div>
     <ol class="steps">
       <li><div><h3>Vietnam e-Visa</h3><p class="muted">US$25 single entry on the <a href="https://evisa.xuatnhapcanh.gov.vn/" target="_blank" rel="noopener">official site</a>.</p></div></li>
@@ -166,7 +165,7 @@
     <div class="sec-head has-swinger">
       <p class="eyebrow">Key dates</p>
       <h2>Your trip checklist</h2>
-      <p>Ticks save on this device. RSVP yes and we'll email reminders.</p>
+      <p>Saved on this phone.</p>
       <button class="swinger" type="button" id="swinger" aria-label="Swinging monkey"></button>
     </div>
     <div class="panel stack">
@@ -176,97 +175,13 @@
     </div>
   </section>
 
-  <section id="vote" class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Vote</p>
-      <h2 id="vote-title">Which one should we do?</h2>
-      <p id="vote-sub">Pick one. Vote soon so we can book. Results stay hidden until the vote closes.</p>
-    </div>
-    <div class="panel" id="vote-panel" data-vine="tr" data-monkey="l">
-      <form id="vote-form" novalidate>
-        <div class="field">
-          <label for="v-name">Your name</label>
-          <input id="v-name" name="vname" type="text" autocomplete="name" maxlength="60">
-        </div>
-        <fieldset>
-          <span class="legend">Your pick</span>
-          <div class="vote-opts" id="vote-opts"></div>
-        </fieldset>
-        <div class="hp" aria-hidden="true"><label for="v-website">Leave this empty</label><input id="v-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <div class="form-foot">
-          <p class="err" id="vote-err" role="alert" hidden></p>
-          <div class="row"><button class="btn primary" type="submit" id="vote-btn">Cast my vote</button></div>
-        </div>
-      </form>
-      <div class="summary" id="vote-done" hidden></div>
-      <div id="vote-results" hidden></div>
-    </div>
-  </section>
-
   <section id="rsvp" class="wrap">
     <div class="sec-head">
       <p class="eyebrow">RSVP</p>
-      <h2 id="rsvp-title">Are you coming?</h2>
-      <p id="rsvp-sub">By <b class="js-rsvpby">the deadline</b>. One per person. You can change it any time.</p>
+      <h2>Count me in</h2>
+      <p>RSVP on the invitation. This page is the option we didn't pick.</p>
     </div>
-    <div class="panel" id="rsvp-panel" data-vine="tl br" data-monkey="r">
-      <form id="rsvp-form" novalidate>
-        <div class="field">
-          <label for="f-name">Your name</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80">
-        </div>
-        <div class="field">
-          <label for="f-email">Email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120">
-          <span class="hint">For your invite and reminders.</span>
-        </div>
-        <fieldset>
-          <span class="legend">Can you make it?</span>
-          <div class="choice">
-            <input type="radio" id="f-yes" name="attending" value="yes"><label for="f-yes"><strong>I'm in</strong><span>Count me in for the trip</span></label>
-            <input type="radio" id="f-no" name="attending" value="no"><label for="f-no"><strong>Can't make it</strong><span>I'll be there in spirit</span></label>
-          </div>
-        </fieldset>
-        <div id="yes-fields" class="stack" style="gap:1.35rem" hidden>
-          <fieldset>
-            <span class="legend">Your dates</span>
-            <div class="dates">
-              <div class="field"><label for="f-arrive" class="small">Arriving in Saigon</label><input id="f-arrive" name="arrive" type="date"></div>
-              <div class="field"><label for="f-depart" class="small">Flying home</label><input id="f-depart" name="depart" type="date"></div>
-            </div>
-            <div class="row"><button type="button" class="btn link small" id="whole-week">I'm there the whole time</button><span class="hint" id="nights-note"></span></div>
-          </fieldset>
-          <fieldset>
-            <span class="legend">Dietary needs and allergies</span>
-            <div class="pills" id="diet"></div>
-          </fieldset>
-          <div class="field">
-            <label for="f-allergy">Allergy details</label>
-            <textarea id="f-allergy" name="dietaryNotes" maxlength="500" placeholder="How serious? Do you carry an EpiPen?"></textarea>
-            <span class="hint">Fish sauce, peanuts and shrimp paste are everywhere here, so be specific.</span>
-          </div>
-          <div class="field">
-            <label for="f-phone">WhatsApp number <span class="muted" style="font-weight:400">(optional)</span></label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+61 …">
-            <span class="hint">For the trip group chat.</span>
-          </div>
-        </div>
-        <div class="field">
-          <label for="f-notes">Anything else? <span class="muted" style="font-weight:400">(optional)</span></label>
-          <textarea id="f-notes" name="notes" maxlength="500" placeholder="Flight times, who you'd like to room with, questions…"></textarea>
-        </div>
-        <div class="hp" aria-hidden="true"><label for="f-website">Leave this empty</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <div class="form-foot">
-          <p class="err" id="form-err" role="alert" hidden></p>
-          <div class="row">
-            <button class="btn primary" type="submit" id="submit">Send RSVP</button>
-            <button class="btn" type="button" id="cancel-edit" hidden>Cancel</button>
-          </div>
-          <p class="small muted" id="find-wrap">Already replied on another device? <button type="button" class="btn link small" id="find-btn">Email me my edit link</button></p>
-        </div>
-      </form>
-      <div class="summary" id="rsvp-summary" hidden></div>
-    </div>
+    <div class="row"><a class="btn primary" href="./#rsvp">RSVP</a><a class="btn" href="./">The plan</a></div>
   </section>
 
   <section id="faq" class="wrap">
@@ -274,26 +189,26 @@
     <div>
       <details><summary>Good beach weather?</summary><p>Some of the best of the year. Calm, warm sea.</p></details>
       <details><summary>Dragon Bridge?</summary><p>It breathes fire at 9pm on weekends. The birthday is a Saturday.</p></details>
-      <details><summary>What's the rough budget breakdown?</summary><div class="btable"></div><p class="bnote">Approximate, per person, flying from Melbourne. Subject to change once flights and stays are booked.</p></details>
-      <details><summary>Can we stay in a private villa?</summary><p>Yes, a private villa with a pool is an option in both Siem Reap and Da Nang. Great for a group, and you can share the cost. Rough nightly rates per villa, in AUD:</p><table class="btab"><thead><tr><th>Villa</th><th class="o1">Siem Reap</th><th class="o2">Da Nang</th></tr></thead><tbody><tr><th scope="row">2–3 bedrooms</th><td>A$100–250</td><td>A$180–400</td></tr><tr><th scope="row">4 bedrooms</th><td>A$150–350</td><td>A$250–500</td></tr><tr><th scope="row">5–6 bedrooms</th><td>A$250–500+</td><td>A$350–700+</td></tr></tbody></table><p class="bnote">Approximate and subject to change. The villa rate is per night for the whole villa, not per person. Villa costs aren't set yet, so the budget above is a guide only.</p></details>
-      <details><summary>Can I come for part of it?</summary><p>Yes. Set your own dates when you RSVP.</p></details>
-      <details><summary>Can I bring my partner?</summary><p>Yes. They vote and RSVP for themselves.</p></details>
+      <details><summary>What's in the budget?</summary><div class="btable"></div><p class="bnote">Per person, from Melbourne, for this option. The trip we're taking is Siem Reap.</p></details>
+      <details><summary>Can we stay in a villa?</summary><p>A pool villa was the idea here too. Nightly rate for the whole villa, in AUD.</p><table class="btab"><thead><tr><th>Villa</th><th>Da Nang</th></tr></thead><tbody><tr><th scope="row">2–3 bedrooms</th><td>A$180–400</td></tr><tr><th scope="row">4 bedrooms</th><td>A$250–500</td></tr><tr><th scope="row">5–6 bedrooms</th><td>A$350–700+</td></tr></tbody></table><p class="bnote">A guide only. Not the trip we're booking.</p></details>
+      <details><summary>Can I come for part of it?</summary><p>Yes. Put your dates on the RSVP.</p></details>
+      <details><summary>Can I bring my partner?</summary><p>Yes. They RSVP for themselves.</p></details>
     </div>
   </section>
 </main>
 
 <footer>
-  <span>Mark 40 · <span class="js-range">July 2027</span> · Start and finish in Saigon</span>
-  <span><a href="./">Overview</a> · <a href="angkor.html">Option 1</a> · <a href="danang.html">Option 2</a></span>
+  <span>Mark 40 · <span class="js-range">July 2027</span> · The other option</span>
+  <span><a href="./">The invitation</a> · <a href="angkor.html">Siem Reap guide</a></span>
 </footer>
 
 <div class="bar" id="bar">
   <p><span id="bar-label">RSVP by</span><b id="bar-when">—</b></p>
-  <a class="btn primary small" href="#rsvp" id="bar-btn">RSVP</a>
+  <a class="btn primary small" href="./#rsvp" id="bar-btn">RSVP</a>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/config.js?v=2"></script>
+<script src="assets/config.js?v=3"></script>
 <script>
 /* Page settings. Shared settings (dates, backend URL, budgets) live in assets/config.js. */
 window.TRIP = {
@@ -412,6 +327,6 @@ window.TRIP = {
 };
 </script>
 <script src="assets/scene-danang.js"></script>
-<script src="assets/mark40.js?v=2"></script>
+<script src="assets/mark40.js?v=5"></script>
 </body>
 </html>

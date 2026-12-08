@@ -176,20 +176,26 @@ function renderStatic(){
   ['#f-arrive','#f-depart'].forEach(s=>{const el=$(s); if(el){el.min=M.start;el.max=M.end}});
   if(DEMO) $$('.demo-note').forEach(n=>n.hidden=false);
 }
+function budgetKeys(){
+  if(typeof T!=='undefined'&&T.option&&M.options[T.option]) return [T.option];
+  if(typeof T!=='undefined'&&T.page==='cover') return ['angkor'];
+  return Object.keys(M.options);
+}
 function renderBreakdown(el){
-  const rows=M.breakdown||[], keys=Object.keys(M.options), r=([a,b])=>`${aud(a)}–${b.toLocaleString('en-AU')}`;
+  const rows=M.breakdown||[], keys=budgetKeys(), r=([a,b])=>`${aud(a)}–${b.toLocaleString('en-AU')}`;
   const tot=i=>[rows.reduce((s,x)=>s+x[i+1][0],0),rows.reduce((s,x)=>s+x[i+1][1],0)];
   el.innerHTML=`<table class="btab"><thead><tr><th>Per person, AUD</th>${keys.map(k=>`<th class="o${M.options[k].n}">${esc(M.options[k].name.replace('Saigon + ',''))}</th>`).join('')}</tr></thead>
     <tbody>${rows.map(x=>`<tr><th>${esc(x[0])}</th>${keys.map((k,i)=>`<td>${r(x[i+1])}</td>`).join('')}</tr>`).join('')}</tbody>
-    <tfoot><tr><th>Total, approx.</th>${keys.map((k,i)=>`<td>${r(tot(i))}</td>`).join('')}</tr></tfoot></table>`;
+    <tfoot><tr><th>Total</th>${keys.map((k,i)=>`<td>${r(tot(i))}</td>`).join('')}</tr></tfoot></table>`;
 }
 function renderBudgetChart(el){
-  const lo=1000, hi=3000, pct=v=>((v-lo)/(hi-lo)*100).toFixed(2)+'%';
-  el.innerHTML=Object.entries(M.options).map(([k,o])=>`
-    <div class="brow o${o.n}"><div class="who"><small>${esc(o.label)}</small>${esc(o.name)}</div>
+  const lo=1000, hi=3000, pct=v=>((v-lo)/(hi-lo)*100).toFixed(2)+'%', keys=budgetKeys(), solo=keys.length===1;
+  el.innerHTML=keys.map(k=>{ const o=M.options[k]; return `
+    <div class="brow o${o.n}"><div class="who">${solo?'':`<small>${esc(o.label)}</small>`}${esc(o.name)}</div>
       <div class="track2" role="img" aria-label="${esc(o.name)}: ${esc(audRange(o.budget))} per person"><div class="rail"></div>
         <div class="span" style="left:${pct(o.budget[0])};width:calc(${pct(o.budget[1])} - ${pct(o.budget[0])})"></div>
-        <span class="lab lo" style="left:${pct(o.budget[0])}">≈ ${esc(aud(o.budget[0]))}</span><span class="lab hi" style="left:${pct(o.budget[1])}">${esc(aud(o.budget[1]))}</span></div></div>`).join('')+
+        <span class="lab lo" style="left:${pct(o.budget[0])}">≈ ${esc(aud(o.budget[0]))}</span><span class="lab hi" style="left:${pct(o.budget[1])}">${esc(aud(o.budget[1]))}</span></div></div>`;
+  }).join('')+
     `<div class="axis" aria-hidden="true"><span>A$1,000</span><span>A$2,000</span><span>A$3,000</span></div>`;
 }
 
@@ -362,7 +368,7 @@ function renderVoteOpts(){
 }
 const FORM_MODE=!!(M.VOTE_FORM&&!M.API_URL);
 function formMode(){
-  if(!FORM_MODE) return;
+  if(!FORM_MODE||!$('#vote')) return;
   const rs=$('#rsvp'); if(rs&&!rs.dataset.soon){
     rs.dataset.soon='1';
     rs.innerHTML='<div class="sec-head"><p class="eyebrow">RSVP</p><h2>RSVPs open soon</h2><p class="sub">Vote first. Once the trip is picked, RSVP and calendar invites open here.</p></div>';
