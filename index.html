@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/mark40.css?v=4">
+<link rel="stylesheet" href="assets/mark40.css?v=5">
 </head>
 <body>
 
@@ -17,10 +17,10 @@
   <div class="top-inner">
     <a class="brand" href="#top">Mark <b>40</b></a>
     <nav class="nav" aria-label="Sections">
-      <a href="#trip">The Trip</a>
-      <a href="#itinerary">The Itinerary</a>
-      <a href="#stay">Where We're Staying</a>
-      <a href="#budget">Budget &amp; Travel</a>
+      <a href="#trip">Trip</a>
+      <a href="#itinerary">Itinerary</a>
+      <a href="#stay">Stay</a>
+      <a href="#budget">Budget</a>
     </nav>
     <a class="btn primary small" href="#rsvp">RSVP</a>
   </div>
@@ -30,13 +30,11 @@
   <div class="hero cover" data-vine="tl tr" data-vine-size="big" data-monkey="l">
     <div class="cover-grid">
       <div>
-        <p class="eyebrow">The 40th birthday trip · July 2027</p>
+        <p class="eyebrow">Mark's 40th</p>
         <h1 class="mark40"><span>Mark</span><b>40</b></h1>
         <p class="dates-big">18–26 July 2027</p>
-        <p class="announce"><span aria-hidden="true">🎉</span> The votes are in. Saigon + Siem Reap wins!</p>
-        <h2 class="hero-sub">Saigon to Siem Reap. Let's make it a good one.</h2>
-        <p class="lede">Nine days, two countries, one big birthday. We're starting in Saigon, heading to the temples and nightlife of Siem Reap, then returning to Saigon for one last night together.</p>
-        <div class="facts" id="hero-facts"></div>
+        <p class="announce">Saigon and Siem Reap</p>
+        <p class="lede">Nine days, two countries. We start and finish in Saigon, with four nights at the temples. Your days are free. We meet for dinner, and for Angkor Wat.</p>
         <div class="countdown">
           <p class="eyebrow" id="cd-label">RSVP closes in</p>
           <div class="cd-nums" id="cd">
@@ -68,7 +66,7 @@
             <circle class="dot" cx="245.5" cy="388.2" r="9"/><circle class="home" cx="245.5" cy="388.2" r="4.5"/>
             <text class="city" x="259" y="393">Saigon</text><text class="city sub" x="259" y="409">Start and finish</text>
           </svg>
-          <figcaption>Saigon, Siem Reap, and back to Saigon.</figcaption>
+          <figcaption>Saigon, Siem Reap, Saigon.</figcaption>
         </figure>
     </div>
     <p class="demo-note" hidden>Preview mode: RSVPs save in this browser only until the backend is connected.</p>
@@ -90,27 +88,26 @@
 
   <section id="trip" class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">The Trip</p>
-      <h2>Two cities, one birthday</h2>
-      <p>We start and finish in Saigon, with Siem Reap in the middle. Days are yours; we meet for dinner and a few key group experiences.</p>
+      <p class="eyebrow">The trip</p>
+      <h2>Two cities</h2>
     </div>
     <div class="trip-grid">
       <article class="trip-card" data-monkey="r">
-        <svg class="art scene" data-scene="angkor" viewBox="40 110 740 300" aria-hidden="true"></svg>
         <div class="body">
-          <p class="kicker"><span class="chip">Vietnam 🇻🇳 · Start and finish</span></p>
+          <p class="kicker"><span class="chip">Vietnam · First and last</span></p>
           <h3>Saigon</h3>
-          <p>Start with the chaos, energy and incredible food of Saigon. Street food, rooftop drinks, coffee stops and a few nights exploring one of Southeast Asia's most exciting cities.</p>
-          <ul class="tags"><li class="chip">Street food</li><li class="chip">Scooter food tours</li><li class="chip">Rooftop bars</li><li class="chip">Iced coffee</li><li class="chip">Markets</li></ul>
+          <p>Three nights to wander.</p>
+          <ul class="tags"><li class="chip">Street food</li><li class="chip">Rooftop bars</li><li class="chip">Iced coffee</li><li class="chip">Markets</li></ul>
         </div>
       </article>
       <article class="trip-card">
+        <svg class="art scene" data-scene="angkor" viewBox="40 110 740 300" aria-hidden="true"></svg>
         <div class="body">
-          <p class="kicker"><span class="chip">Cambodia 🇰🇭 · The centrepiece</span></p>
+          <p class="kicker"><span class="chip">Cambodia · The middle</span></p>
           <h3>Siem Reap</h3>
-          <p>Then we head to Cambodia. Ancient temples, jungle ruins, incredible food, night markets and a few nights enjoying Siem Reap. We'll visit Angkor Wat together, but the rest of the time is yours to explore.</p>
-          <ul class="tags"><li class="chip">Angkor Wat sunrise</li><li class="chip">Ta Prohm</li><li class="chip">Night markets</li><li class="chip">Pub Street</li><li class="chip">Villa and pool</li></ul>
-          <blockquote>Plus, you'll get to see me speak Khmer and show you around my other home.</blockquote>
+          <p>Four nights. Angkor Wat together, then the time is yours.</p>
+          <ul class="tags"><li class="chip">Angkor Wat</li><li class="chip">Ta Prohm</li><li class="chip">Night markets</li><li class="chip">Pool villa</li></ul>
+          <blockquote>You get to hear me speak Khmer.</blockquote>
           <a class="btn primary" href="angkor.html">The Siem Reap guide</a>
         </div>
       </article>
@@ -119,89 +116,87 @@
 
   <section id="itinerary" class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">The Itinerary</p>
-      <h2>Where we are, and when</h2>
+      <p class="eyebrow">Itinerary</p>
+      <h2>Where we'll be</h2>
     </div>
     <ol class="itin" aria-label="Trip timeline">
       <li class="saigon"><span class="when">18 July</span><div><b>Arrive in Saigon</b><small>Everyone lands. First dinner together.</small></div></li>
       <li class="saigon"><span class="when">18–21 July</span><div><b>Saigon</b><small>3 nights</small></div></li>
       <li class="move"><span class="when">21 July</span><div><b>Travel to Siem Reap</b><small>About a 1½ hour flight</small></div></li>
       <li class="sr"><span class="when">21–25 July</span><div><b>Siem Reap</b><small>4 nights</small></div></li>
-      <li class="move"><span class="when">25 July</span><div><b>Return to Saigon</b><small>1 last night together</small></div></li>
+      <li class="move"><span class="when">25 July</span><div><b>Back to Saigon</b><small>One last night</small></div></li>
       <li class="saigon"><span class="when">26 July</span><div><b>Departures</b><small>Fly home from Saigon</small></div></li>
     </ol>
-    <p class="note">This is a loose group itinerary, not a scheduled tour. We'll organise a few key group experiences and dinners, but there will be plenty of time to do your own thing.</p>
+    <p class="note">A loose plan, not a tour.</p>
   </section>
 
   <section id="stay" class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Where We're Staying</p>
-      <h2>Two bases, all together</h2>
-      <p>Nothing is booked yet. Flights and accommodation are still being researched, and I'll update this page as soon as they're confirmed.</p>
+      <p class="eyebrow">Stay</p>
+      <h2>Nothing booked yet</h2>
+      <p>I'll update this when the hotel and villa are confirmed.</p>
     </div>
     <div class="panel">
       <dl class="kv">
-        <dt>18–21 July</dt><dd>Saigon, 3 nights</dd>
-        <dt>21–25 July</dt><dd>Siem Reap, 4 nights</dd>
-        <dt>25–26 July</dt><dd>Saigon, 1 night</dd>
-        <dt>The idea</dt><dd>A private villa with a pool in Siem Reap, ideally with shared living space, so we can hang out together. <a href="angkor.html#stay">More on the stays</a></dd>
-        <dt>Flights</dt><dd>Not booked. Book your own into Saigon (SGN) once the dates are firm.</dd>
+        <dt>Saigon</dt><dd>A central hotel. 18–21 July, and again on 25 July.</dd>
+        <dt>Siem Reap</dt><dd>A private pool villa, with room to hang out. 21–25 July. <a href="angkor.html#stay">Details</a></dd>
+        <dt>Your flight</dt><dd>Book your own return to Saigon (SGN). Land 18 July, fly home 26 July. We'll book the Siem Reap flights together.</dd>
       </dl>
     </div>
   </section>
 
   <section id="budget" class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Budget &amp; Travel</p>
-      <h2>What it costs, roughly</h2>
-      <p>Approximate, per person in AUD, including flights, accommodation, food and activities. This is an estimate and subject to change, not a booking. Full breakdown in the FAQ.</p>
+      <p class="eyebrow">Budget</p>
+      <h2>About <span data-budget="angkor">A$1,700–2,400</span> each</h2>
+      <p>Per person, in AUD, from Melbourne. Flights, stays, food and activities. An estimate, not a booking. The split is in the FAQ.</p>
     </div>
     <div class="panel"><div class="budget" id="budget-chart"></div></div>
     <div class="panel visa-panel">
       <h3>Visas</h3>
-      <p class="small muted">We leave Vietnam for Cambodia and come back, so get the multiple-entry Vietnam visa. Check your passport's rules, and always use the official sites.</p>
+      <p class="small muted">We leave Vietnam and come back, so the Vietnam visa is multiple entry. Use the official sites.</p>
       <ul class="visa-links">
         <li><a href="https://evisa.xuatnhapcanh.gov.vn/" target="_blank" rel="noopener">Vietnam e-Visa</a> <span class="muted">multiple entry, US$50</span></li>
         <li><a href="https://www.evisa.gov.kh/" target="_blank" rel="noopener">Cambodia e-Visa</a> <span class="muted">US$30</span></li>
-        <li><a href="https://arrival.gov.kh/" target="_blank" rel="noopener">Cambodia e-Arrival card</a> <span class="muted">free, within 7 days before you land</span></li>
+        <li><a href="https://arrival.gov.kh/" target="_blank" rel="noopener">Cambodia e-Arrival card</a> <span class="muted">free, in the 7 days before you land</span></li>
       </ul>
-      <p class="small"><b>When:</b> apply about 3–4 weeks before you fly (mid-June 2027). Vietnam usually takes 3–5 working days and Cambodia about 3, and the Cambodia e-Visa has to be used within 3 months of issue, so don't apply too early. Your passport needs 6+ months left. Some passports are visa-free for Vietnam, so check yours first, and avoid look-alike sites that add fees.</p>
-      <p class="small"><a href="angkor.html#getting-there">Full steps and timing</a></p>
+      <p class="small">Apply in mid-June 2027. Vietnam takes 3–5 working days, Cambodia about 3. Use the Cambodia e-visa within 3 months of issue. Your passport needs 6 months left. Some passports skip the Vietnam visa, so check yours. Skip sites that add a fee.</p>
+      <p class="small"><a href="angkor.html#getting-there">Steps</a></p>
     </div>
     <div class="tips-grid">
-      <div class="panel"><h3>Phone &amp; eSIM</h3><ul class="tips">
-        <li>Easiest: install an eSIM before you fly (Airalo, Holafly, Nomad and similar). Pick a plan covering <b>both Vietnam and Cambodia</b>, or an Asia plan.</li>
-        <li>Your phone must be unlocked and eSIM-capable. Install at home on Wi-Fi, switch it on when you land.</li>
-        <li>Or buy a local SIM at the airport: Viettel, Vinaphone or Mobifone in Vietnam; Cellcard, Smart or Metfone in Cambodia.</li>
-        <li>Grab works in both countries. Download offline Google Maps before you go.</li></ul></div>
+      <div class="panel"><h3>Phone</h3><ul class="tips">
+        <li>An eSIM is easiest (Airalo, Holafly, Nomad). Get a plan that covers <b>Vietnam and Cambodia</b>.</li>
+        <li>The phone has to be unlocked. Install the eSIM at home, and turn it on when you land.</li>
+        <li>Or buy a SIM at the airport. Viettel, Vinaphone or Mobifone in Vietnam. Cellcard, Smart or Metfone in Cambodia.</li>
+        <li>Download Grab and offline maps before you fly.</li></ul></div>
       <div class="panel"><h3>July weather</h3><ul class="tips">
-        <li>July is green season in both cities: hot, humid and rainy, but lush and quieter.</li>
-        <li><b>Saigon:</b> roughly 25–32°C, with short heavy downpours, often in the afternoon.</li>
-        <li><b>Siem Reap:</b> roughly 25–33°C, showers and the odd wetter day. The temples are at their greenest.</li>
-        <li>Typical ranges, not a forecast. Temples early, pool in the midday heat.</li></ul></div>
-      <div class="panel"><h3>What to pack</h3><ul class="tips">
-        <li>Light, quick-dry layers and swimwear. A compact rain jacket or poncho.</li>
-        <li><b>Angkor dress code:</b> shoulders and knees covered, so bring a light shirt or scarf.</li>
-        <li>Grippy sandals plus comfortable closed shoes for temple steps.</li>
-        <li>Sunscreen, hat, insect repellent. A universal power adapter (220–240V).</li>
-        <li>Dry bag or zip bags for your phone and passport.</li></ul></div>
-      <div class="panel"><h3>Money &amp; health</h3><ul class="tips">
-        <li>Cambodia uses US dollars widely, so bring clean small notes. Vietnam uses dong, and ATMs are easy to find.</li>
-        <li>Book travel insurance with your flights.</li>
-        <li>Ask your doctor or a travel clinic about vaccines and any medication.</li></ul></div>
+        <li>Green season: hot, humid, rainy, and quiet.</li>
+        <li><b>Saigon:</b> about 25–32°C. Short heavy rain, often in the afternoon.</li>
+        <li><b>Siem Reap:</b> about 25–33°C. Showers, and the temples at their greenest.</li>
+        <li>Typical ranges, not a forecast. Temples in the morning, pool at midday.</li></ul></div>
+      <div class="panel"><h3>Packing</h3><ul class="tips">
+        <li>Light clothes, swimwear, and a compact rain jacket.</li>
+        <li><b>Angkor:</b> shoulders and knees covered. A light shirt or scarf is enough.</li>
+        <li>Sandals with grip, and closed shoes for the temple steps.</li>
+        <li>Sunscreen, a hat, insect repellent, and a universal adapter (220–240V).</li>
+        <li>A dry bag for your phone and passport.</li></ul></div>
+      <div class="panel"><h3>Money and health</h3><ul class="tips">
+        <li>Cambodia runs on US dollars. Bring clean small notes. Vietnam is dong, and ATMs are easy.</li>
+        <li>Buy travel insurance when you book the flights.</li>
+        <li>Check vaccines and medication with a doctor or a travel clinic.</li></ul></div>
     </div>
   </section>
 
   <section id="crew" class="wrap" hidden>
     <div class="sec-head">
-      <p class="eyebrow">Who's Coming?</p>
-      <h2>Meet the crew</h2>
-      <p>Different friendships, different stories, one very good trip. Introduce yourself and get a sneak peek at who's joining us in July.</p>
+      <p class="eyebrow">Who's in</p>
+      <h2>The crew</h2>
+      <p>Say how you know Mark. You'll see who else is coming.</p>
       <p class="small muted" id="crew-count" aria-live="polite"></p>
     </div>
     <p class="note" id="crew-note" hidden></p>
     <ul class="crew-grid" id="crew-grid" aria-label="Guests who are coming"></ul>
-    <p class="small muted">Added when you RSVP "I'm in" and answer the intro questions. Only your name, how you know Mark and what you're bringing are shown.</p>
+    <p class="small muted">Shown after you RSVP yes: your name, how you know Mark, and what you're bringing.</p>
     <a class="btn primary" href="#rsvp">Add yourself</a>
   </section>
 
@@ -209,7 +204,7 @@
     <div class="sec-head">
       <p class="eyebrow">RSVP</p>
       <h2 id="rsvp-title">Are you coming?</h2>
-      <p id="rsvp-sub">Count me in, by <b class="js-rsvpby">the deadline</b>. One per person. You can change it any time, including your intro.</p>
+      <p id="rsvp-sub">One each, by <b class="js-rsvpby">1 March 2027</b>. You can change it any time.</p>
     </div>
     <div class="panel" id="rsvp-panel" data-vine="tl br" data-monkey="r">
       <form id="rsvp-form" novalidate>
@@ -231,18 +226,16 @@
           </div>
         </fieldset>
         <div id="yes-fields" class="stack" style="gap:1.35rem" hidden>
-          <fieldset class="crew-fields" hidden>
-            <span class="legend">Before you join the crew…</span>
-            <p class="small muted">Some of you have never met, so this is the icebreaker. Your answers show on the Who's Coming list for the other guests to see.</p>
+          <fieldset class="crew-fields">
+            <span class="legend">Your intro</span>
+            <p class="small muted">A few of you haven't met. This shows on the guest list.</p>
             <div class="field">
               <label for="f-know">How do you know Mark?</label>
-              <input id="f-know" name="knowMark" type="text" maxlength="140" placeholder="Give everyone a little context…">
-              <span class="hint">Childhood friend, work, uni, sport, mutual friends, family, met in Vietnam, whatever's true.</span>
+              <input id="f-know" name="knowMark" type="text" maxlength="140" placeholder="Work, uni, family, Vietnam…">
             </div>
             <div class="field">
-              <label for="f-bring">What is one unique thing you're bringing to the trip?</label>
-              <textarea id="f-bring" name="contribution" maxlength="200" rows="3" placeholder="I'm bringing…"></textarea>
-              <span class="hint">A skill, a story, a talent, a questionable party trick, your questionable dance moves, or something nobody expects.</span>
+              <label for="f-bring">What are you bringing?</label>
+              <textarea id="f-bring" name="contribution" maxlength="200" rows="2" placeholder="A skill, a story, a bad party trick…"></textarea>
             </div>
           </fieldset>
           <fieldset>
@@ -290,9 +283,9 @@
     <div class="sec-head"><p class="eyebrow">Questions</p><h2>Good to know</h2></div>
     <div>
       <details><summary>Can I come for part of it?</summary><p>Yes. Set your own dates when you RSVP.</p></details>
-      <details><summary>What's the rough budget breakdown?</summary><div class="btable"></div><p class="bnote">Approximate, per person, flying from Melbourne. Subject to change once flights and stays are booked.</p></details>
-      <details><summary>Can we stay in a private villa?</summary><p>That's the plan for Siem Reap: a private villa with a pool and shared living space. It isn't booked yet. Rough nightly rates per villa, in AUD:</p><table class="btab"><thead><tr><th>Villa</th><th class="o1">Siem Reap</th></tr></thead><tbody><tr><th scope="row">2–3 bedrooms</th><td>A$100–250</td></tr><tr><th scope="row">4 bedrooms</th><td>A$150–350</td></tr><tr><th scope="row">5–6 bedrooms</th><td>A$250–500+</td></tr></tbody></table><p class="bnote">Approximate and subject to change. The villa rate is per night for the whole villa, not per person. Villa costs aren't set yet, so the budget above is a guide only.</p></details>
-      <details><summary>Do I need a visa?</summary><p>Most people need a Vietnam e-Visa (multiple entry, because we leave Vietnam and come back) and a Cambodia e-Visa plus the free e-Arrival card. Links are in Budget &amp; Travel above.</p></details>
+      <details><summary>What's in the budget?</summary><div class="btable"></div><p class="bnote">Per person, from Melbourne. It will move once flights and the villa are booked.</p></details>
+      <details><summary>Can we stay in a villa?</summary><p>Yes. A private pool villa in Siem Reap, not booked yet. The rate below is per night for the whole villa, in AUD.</p><table class="btab"><thead><tr><th>Villa</th><th class="o1">Siem Reap</th></tr></thead><tbody><tr><th scope="row">2–3 bedrooms</th><td>A$100–250</td></tr><tr><th scope="row">4 bedrooms</th><td>A$150–350</td></tr><tr><th scope="row">5–6 bedrooms</th><td>A$250–500+</td></tr></tbody></table><p class="bnote">A guide only. The budget above doesn't include a final villa price.</p></details>
+      <details><summary>Do I need a visa?</summary><p>Most people need a multiple-entry Vietnam e-visa and a Cambodia e-visa, plus the free e-Arrival card. Links are in Budget.</p></details>
       <details><summary>Can I bring my partner?</summary><p>Yes. They RSVP for themselves.</p></details>
     </div>
   </section>
@@ -317,6 +310,6 @@ window.TRIP = {
 };
 </script>
 <script src="assets/scene-angkor.js"></script>
-<script src="assets/mark40.js?v=4"></script>
+<script src="assets/mark40.js?v=5"></script>
 </body>
 </html>
