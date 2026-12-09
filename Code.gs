@@ -109,13 +109,13 @@ function upsert_(b) {
   return { ok: true, rsvp: rec, token: rec.token };
 }
 
-// Public guest directory. Returns ONLY name, how they know Mark and what they're bringing,
-// and only for confirmed guests who filled in both intro answers. No email, phone, dates, notes or tokens.
+// Public guest list. Name, how they know Mark, and a short bio only.
+// No email, phone, dates, notes or tokens.
 function crew_() {
   const list = Object.values(loadStore_().rsvps)
-    .filter(r => r.attending === 'yes' && r.name && r.knowMark && r.contribution)
+    .filter(r => r.attending === 'yes' && r.name && (r.bio || r.contribution))
     .sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)))
-    .map(r => ({ name: r.name, how: r.knowMark, bring: r.contribution }));
+    .map(r => ({ name: r.name, circle: r.circle || '', how: r.knowMark || '', bio: r.bio || r.contribution || '' }));
   return { ok: true, crew: list };
 }
 
@@ -214,10 +214,13 @@ function clean_(i) {
     dietaryNotes: s(i.dietaryNotes, 500),
     phone: s(i.phone, 30),
     notes: s(i.notes, 500),
+    meet: ['saigon', 'siemreap'].indexOf(i.meet) !== -1 ? i.meet : '',
+    stay: ['villa', 'own', 'unsure'].indexOf(i.stay) !== -1 ? i.stay : '',
+    circle: ['school', 'work', 'both', 'other'].indexOf(i.circle) !== -1 ? i.circle : '',
     knowMark: s(i.knowMark, 140),
-    contribution: s(i.contribution, 200)
+    bio: s(i.bio, 280)
   };
-  if (r.attending === 'no') { r.arrive = ''; r.depart = ''; r.preference = ''; r.knowMark = ''; r.contribution = ''; }
+  if (r.attending === 'no') { r.arrive = ''; r.depart = ''; r.preference = ''; r.meet = ''; r.stay = ''; r.circle = ''; r.knowMark = ''; r.bio = ''; }
   return r;
 }
 
@@ -230,6 +233,10 @@ function validate_(r) {
     if (!re.test(r.arrive) || !re.test(r.depart)) return 'Add your arrival and leaving dates.';
     if (r.depart <= r.arrive) return 'Your leaving date needs to be after your arrival.';
     if (r.arrive < CONFIG.START || r.depart > CONFIG.END) return 'Pick dates within the trip.';
+    if (!r.meet) return 'Say whether you will meet the group in Saigon or Siem Reap.';
+    if (!r.stay) return 'Say where you plan to stay in Siem Reap.';
+    if (!r.circle) return 'Say how you know Mark.';
+    if (r.bio.length < 8) return 'Add a short bio.';
   }
   return null;
 }
@@ -268,6 +275,7 @@ function prefName_(p) {
   if (p === 'either') return 'Happy with either';
   const o = CONFIG.OPTIONS[p]; return o ? o.label + ': ' + o.name : '';
 }
+function meetCity_(r) { return r && r.meet === 'siemreap' ? 'Siem Reap' : 'Saigon'; }
 
 /* ===================== Email + calendar ===================== */
 
@@ -296,7 +304,7 @@ function sendConfirmation_(r, prev) {
       ? `<p><b>We're going with:</b> ${esc_(prefName_(CONFIG.CHOSEN_OPTION))}</p>`
       : `<p>Haven't voted for an option yet? <a href="${CONFIG.SITE_URL}#vote">Vote here</a>. Mark will let everyone know which one wins.</p>`;
     body += `<p>${changed ? 'Your RSVP is updated.' : "You're coming to " + esc_(CONFIG.HOST_NAME) + "'s 40th!"}</p>
-      <p><b>Your dates:</b> ${esc_(long_(r.arrive))} to ${esc_(long_(r.depart))}, starting and finishing in Saigon.</p>
+      <p><b>Your dates:</b> ${esc_(long_(r.arrive))} to ${esc_(long_(r.depart))}, meeting the group in ${esc_(meetCity_(r))}.</p>
       ${vote}
       <p>The attached <b>invite.ics</b> adds the trip to your calendar. <b>trip-deadlines.ics</b> adds each deadline with reminders. Open either attachment on your phone or computer.</p>
       <h3 style="font-family:Georgia,serif;font-weight:normal">Coming up</h3>${upcomingList_(r)}`;
@@ -311,8 +319,8 @@ function tripEvent_(r) {
   return {
     uid: `trip-${r.token}@mark40`, seq: r.sequence || 0, allDay: true,
     start: r.arrive || CONFIG.START, end: r.depart || CONFIG.END,
-    summary: `${CONFIG.EVENT_TITLE} · Saigon`, location: CONFIG.LOCATION,
-    description: `${CONFIG.HOST_NAME}'s 40th. Starts and finishes in Saigon.\nYour dates: ${long_(r.arrive)} to ${long_(r.depart)}.\nDetails and changes: ${editLink_(r)}`,
+    summary: `${CONFIG.EVENT_TITLE} · ${meetCity_(r)}`, location: r.meet === 'siemreap' ? 'Siem Reap, Cambodia' : CONFIG.LOCATION,
+    description: `${CONFIG.HOST_NAME}'s 40th. Meet the group in ${meetCity_(r)}.\nYour dates: ${long_(r.arrive)} to ${long_(r.depart)}.\nDetails and changes: ${editLink_(r)}`,
     alarms: ['-P14D', '-PT15H']
   };
 }
@@ -396,7 +404,7 @@ function dailyReminders() {
       store.sent[key] = t;
       const kh = track_(r) === 'angkor' ? '<li>Cambodia e-Visa and e-Arrival card done (<a href="https://arrival.gov.kh/">arrival.gov.kh</a>)</li><li>Small US dollar notes for Cambodia</li>' : '';
       mail_(r.email, `${CONFIG.TRIP_HEADS_UP_DAYS} days to go · ${CONFIG.EVENT_TITLE}`,
-        wrap_(`<p>Hi ${esc_(first_(r.name))},</p><p>You land in Saigon on <b>${esc_(long_(r.arrive))}</b>. Last checks:</p>
+        wrap_(`<p>Hi ${esc_(first_(r.name))},</p><p>You meet the group in <b>${esc_(meetCity_(r))}</b> on <b>${esc_(long_(r.arrive))}</b>. Last checks:</p>
           <ul><li>Vietnam e-Visa printed or saved offline</li>${kh}<li>Grab app installed for rides</li><li>A light rain jacket, and clothes that cover shoulders and knees for temples</li><li>Your flight times sent to ${esc_(CONFIG.HOST_NAME)}</li></ul>
           ${button_(editLink_(r), 'Trip details')}`));
       sent++;
@@ -410,7 +418,7 @@ function dailyReminders() {
         if (store.sent[key]) return;
         store.sent[key] = t;
         mail_(e, `Vote, then RSVP by ${short_(CONFIG.RSVP_BY)}: ${CONFIG.EVENT_TITLE}`,
-          wrap_(`<p>Hi!</p><p>${esc_(CONFIG.HOST_NAME)}'s 40th is nine days in Southeast Asia, ${esc_(range_(CONFIG.START, CONFIG.END))}, starting and finishing in Saigon. There are two options for the middle of the trip, so please vote, and RSVPs close in ${n} days.</p>${button_(CONFIG.SITE_URL + '#vote', 'Vote and RSVP')}`));
+          wrap_(`<p>Hi!</p><p>${esc_(CONFIG.HOST_NAME)}'s 40th is nine days in Saigon and Siem Reap, ${esc_(range_(CONFIG.START, CONFIG.END))}. Meet the group in either city. RSVPs close in ${n} days.</p>${button_(CONFIG.SITE_URL + '#rsvp', 'RSVP')}`));
         sent++;
       });
     }

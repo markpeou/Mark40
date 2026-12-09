@@ -63,6 +63,12 @@ function demoApi(action,p){
     }
   } else if(action==='get'){ const r=db.rsvps[email]; out=r&&r.token===p.token?{ok:true,rsvp:r}:{ok:false,error:'not_found'} }
   else if(action==='sendLink'){ out={ok:true} }
+  else if(action==='crew'){
+    const list=Object.values(db.rsvps||{}).filter(r=>r.attending==='yes'&&r.name&&(r.bio||r.contribution))
+      .sort((a,b)=>String(a.createdAt||'').localeCompare(String(b.createdAt||'')))
+      .map(r=>({name:r.name,circle:r.circle||'',how:r.knowMark||'',bio:r.bio||r.contribution||''}));
+    out={ok:true,crew:list,preview:true};
+  }
   else if(action==='export'){ out={ok:true,rsvps:Object.values(db.rsvps),votes:Object.entries(db.votes||{}).map(([id,v])=>Object.assign({voter:id.slice(0,6)},v)),voteOpen:!db.voteClosed} }
   else if(action==='vote'){
     db.votes=db.votes||{};
@@ -102,8 +108,10 @@ const siteRoot=()=>location.origin+location.pathname.replace(/[^/]*$/,'');
 const uidKey=()=>(myRsvp&&myRsvp.token)||'guest';
 function tripEvent(r){
   const a=(r&&r.arrive)||M.start, b=(r&&r.depart)||M.end;
-  return {uid:`trip-${uidKey()}@mark40`,allDay:true,start:a,end:b,summary:`${M.title} · Saigon`,location:M.meet,alarms:['-P14D','-PT15H'],
-    description:`${M.host}'s 40th. Starts and finishes in Saigon.\nYour dates: ${fmtLong(a)} to ${fmtLong(b)}.\nDetails and changes: ${siteRoot()}`};
+  const rep=r&&r.meet==='siemreap';
+  const city=rep?'Siem Reap':'Saigon';
+  return {uid:`trip-${uidKey()}@mark40`,allDay:true,start:a,end:b,summary:`${M.title} · ${city}`,location:rep?'Siem Reap, Cambodia':M.meet,alarms:['-P14D','-PT15H'],
+    description:`${M.host}'s 40th. Meet the group in ${city}.\nYour dates: ${fmtLong(a)} to ${fmtLong(b)}.\nDetails and changes: ${siteRoot()}`};
 }
 function deadlineEvents(r){
   return (T.milestones||[]).map(m=>({uid:`ms-${m.id}-${uidKey()}@mark40`,allDay:true,start:dueOf(m,r),summary:`${m.title} (${M.title})`,
@@ -242,13 +250,20 @@ function markFilled(){ $$('.field',form).forEach(f=>{ const i=f.querySelector('i
 function readForm(){
   const fd=new FormData(form);
   return { name:(fd.get('name')||'').trim(), email:(fd.get('email')||'').trim().toLowerCase(), attending:fd.get('attending')||'',
-    arrive:fd.get('arrive')||'', depart:fd.get('depart')||'', dietary:fd.getAll('dietary'), dietaryNotes:(fd.get('dietaryNotes')||'').trim(),
+    arrive:fd.get('arrive')||'', depart:fd.get('depart')||'', meet:fd.get('meet')||'', stay:fd.get('stay')||'', circle:fd.get('circle')||'',
+    knowMark:(fd.get('knowMark')||'').trim(), bio:(fd.get('bio')||'').trim(),
+    dietary:fd.getAll('dietary'), dietaryNotes:(fd.get('dietaryNotes')||'').trim(),
     phone:(fd.get('phone')||'').trim(), notes:(fd.get('notes')||'').trim(), website:fd.get('website')||'' };
 }
 function fillForm(r){
   $('#f-name').value=r.name||''; $('#f-email').value=r.email||'';
   $$('input[name=attending]').forEach(i=>i.checked=i.value===r.attending);
   $('#f-arrive').value=r.arrive||''; $('#f-depart').value=r.depart||'';
+  $$('input[name=meet]').forEach(i=>i.checked=i.value===r.meet);
+  $$('input[name=stay]').forEach(i=>i.checked=i.value===r.stay);
+  $$('input[name=circle]').forEach(i=>i.checked=i.value===r.circle);
+  if($('#f-know')) $('#f-know').value=r.knowMark||'';
+  if($('#f-bio')) $('#f-bio').value=r.bio||'';
   $$('#diet input').forEach(i=>i.checked=(r.dietary||[]).includes(i.value));
   $('#f-allergy').value=r.dietaryNotes||''; $('#f-phone').value=r.phone||''; $('#f-notes').value=r.notes||'';
   setAttending(r.attending); nightsNote(); markFilled();
@@ -260,9 +275,13 @@ function validate(r){
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(r.email)) bad('#f-email','Check your email address.');
   if(!r.attending) errs.push('Choose whether you can make it.');
   if(r.attending==='yes'){
-    if(!r.arrive||!r.depart) bad('#f-arrive','Add your arrival and leaving dates.');
-    else if(r.depart<=r.arrive) bad('#f-depart','Your leaving date needs to be after your arrival.');
+    if(!r.arrive||!r.depart) bad('#f-arrive','Add the first and last day you will be with the group.');
+    else if(r.depart<=r.arrive) bad('#f-depart','Your last day needs to be after your first.');
     else if(r.arrive<M.start||r.depart>M.end) bad('#f-arrive',`Pick dates between ${fmtShort(M.start)} and ${fmtShort(M.end)}. Arriving earlier? Say so in the notes.`);
+    if(!r.meet) errs.push('Say whether you will meet us in Saigon or fly straight to Siem Reap.');
+    if(!r.stay) errs.push('Say if you want a bed in the villa, or you will book your own place.');
+    if(!r.circle) errs.push('Say whether you know Mark from school, work, or somewhere else.');
+    if(r.bio.length<8) bad('#f-bio','Add a short bio, so people can place you before the trip.');
   }
   return errs;
 }
@@ -279,20 +298,20 @@ function wireForm(){
     if(e.target.name==='dietary'){ const none=$('#diet input[value="No requirements"]'); if(e.target===none&&none.checked) $$('#diet input').forEach(i=>{if(i!==none)i.checked=false}); else if(e.target!==none&&e.target.checked) none.checked=false; }
     if(e.target.id==='f-arrive'||e.target.id==='f-depart') nightsNote();
   });
-  $('#whole-week').addEventListener('click',()=>{ $('#f-arrive').value=M.start; $('#f-depart').value=M.end; nightsNote(); markFilled() });
+  $('#whole-week').addEventListener('click',()=>{ $('#f-arrive').value=M.start; $('#f-depart').value=M.end; if(!$('input[name=meet]:checked')){ const sgn=$('#m-sgn'); if(sgn) sgn.checked=true } nightsNote(); markFilled() });
   form.addEventListener('input',e=>{ const f=e.target.closest('.field'); if(f){ f.classList.toggle('filled',!!e.target.value.trim()); f.classList.remove('invalid') } });
   form.addEventListener('submit',async e=>{
     e.preventDefault(); showErr('');
     const r=readForm(); const errs=validate(r);
     if(errs.length){ showErr(errs[0]); return }
-    if(r.attending==='no'){ r.arrive=''; r.depart=''; }
+    if(r.attending==='no'){ r.arrive=''; r.depart=''; r.meet=''; r.stay=''; r.circle=''; r.knowMark=''; r.bio=''; }
     const btn=$('#submit'); btn.disabled=true; btn.textContent='Sending…';
     try{
       const token=me&&me.email===r.email?me.token:undefined;
       const res=await api('upsert',{rsvp:r,token});
       if(res.ok){
-        me={email:r.email,token:res.token}; LS.set('m40.me',me); myRsvp=res.rsvp;
-        renderAll();
+        me={email:r.email,token:res.token}; LS.set('m40.me',me); myRsvp=res.rsvp; justSaved=true;
+        renderAll(); loadCrew();
         toast(r.attending==='yes'?'RSVP saved. Check your inbox.':'Thanks for letting us know.');
         $('#rsvp').scrollIntoView({behavior:REDUCED?'auto':'smooth'});
         if(r.attending==='yes') celebrate();
@@ -306,8 +325,12 @@ function wireForm(){
   $('#find-btn').addEventListener('click',()=>sendLink());
   $('#cancel-edit').addEventListener('click',()=>renderRsvp());
 }
+let justSaved=false;
+const MEET={saigon:'Saigon',siemreap:'Siem Reap'};
+const STAY={villa:'Group villa',own:'Own place',unsure:'Not sure yet'};
+const CIRCLE={school:'School',work:'Work',both:'School and work',other:'Somewhere else'};
 function renderRsvp(editing){
-  if(!form||FORM_MODE) return;
+  if(!form||!form.isConnected) return;
   const sum=$('#rsvp-summary');
   if(!myRsvp||editing){
     form.hidden=false; sum.hidden=true;
@@ -319,21 +342,28 @@ function renderRsvp(editing){
   }
   form.hidden=true; sum.hidden=false;
   const r=myRsvp, yes=r.attending==='yes', first=r.name.split(' ')[0];
-  $('#rsvp-title').textContent=yes?`See you in Saigon, ${first}`:`We'll miss you, ${first}`;
+  const city=r.meet==='siemreap'?'Siem Reap':'Saigon';
+  $('#rsvp-title').textContent=yes?`See you in ${city}, ${first}`:`We'll miss you, ${first}`;
   const ev=tripEvent(r), diet=(r.dietary||[]).filter(d=>d!=='No requirements'), nights=yes?daysBetween(r.arrive,r.depart):0;
-  sum.innerHTML=`
+  const banner=justSaved?(yes?`<div class="saved" role="status"><h3>You're on the list.</h3><p>Your intro is up with <a href="#crew">who's coming</a>. School friends and work friends, one trip.</p></div>`:`<div class="saved" role="status"><h3>Thanks for letting us know</h3><p>We'll miss you. You can change your mind any time.</p></div>`):'';
+  justSaved=false;
+  sum.innerHTML=`${banner}
     <div class="status"><span class="chip ${yes?'ok':''}">${yes?'Going':'Not going'}</span><span class="small muted">Last updated ${esc(new Date(r.updatedAt).toLocaleString(undefined,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))}</span></div>
     <dl class="kv">
       <dt>Name</dt><dd>${esc(r.name)}</dd>
       <dt>Email</dt><dd>${esc(r.email)}</dd>
       ${yes?`<dt>Dates</dt><dd>${esc(fmtLong(r.arrive))} → ${esc(fmtLong(r.depart))} <span class="muted">(${nights} nights)</span></dd>
-      <dt>Budget</dt><dd>Approx. ${esc(audRange(prefBudget(vote.mine&&vote.mine.option)))} per person</dd>
+      <dt>Meeting</dt><dd>${esc(MEET[r.meet]||city)}</dd>
+      <dt>Siem Reap stay</dt><dd>${esc(STAY[r.stay]||'—')}</dd>
+      <dt>Budget</dt><dd>Approx. ${esc(audRange(M.options.angkor.budget))} per person</dd>
+      ${r.circle?`<dt>You know Mark from</dt><dd>${esc(CIRCLE[r.circle]||r.circle)}${r.knowMark?` · ${esc(r.knowMark)}`:''}</dd>`:''}
+      ${r.bio?`<dt>Bio</dt><dd>${esc(r.bio)}</dd>`:''}
       <dt>Dietary</dt><dd>${diet.length?esc(diet.join(', ')):'No requirements'}${r.dietaryNotes?`<br><span class="muted small">${esc(r.dietaryNotes)}</span>`:''}</dd>`:''}
       ${r.notes?`<dt>Notes</dt><dd>${esc(r.notes)}</dd>`:''}
     </dl>
     ${yes?`<div class="cal">
       <p class="legend">Add the trip to your calendar</p>
-      <p class="small muted">${DEMO?'Once the site is live, a calendar invite is also emailed to you.':'We\'ve also emailed you an invite that works in any calendar.'} The dates are the same whichever option wins.</p>
+      <p class="small muted">${DEMO?'Once the site is live, a calendar invite is also emailed to you.':'We\'ve also emailed you an invite that works in any calendar.'} It covers the days you said you'd be there.</p>
       <div class="row">
         <a class="btn small" href="${esc(gcalLink(ev))}" target="_blank" rel="noopener">Google</a>
         <button class="btn small" type="button" id="cal-ics">Apple / other</button>
@@ -341,7 +371,7 @@ function renderRsvp(editing){
       </div>
       <p class="small muted">Work Outlook account? <a href="${esc(outlookLink(ev,true))}" target="_blank" rel="noopener">Use this link</a>.</p>
     </div>
-    <div class="row">${$('#dates')?'<a class="btn primary small" href="#dates">Open my checklist</a>':Object.values(M.options).map(o=>`<a class="btn small" href="${o.page}#dates">${esc(o.label)} checklist</a>`).join('')}</div>`:''}
+    <div class="row">${$('#dates')?'<a class="btn primary small" href="#dates">Open my checklist</a>':'<a class="btn primary small" href="angkor.html#dates">Open the checklist</a>'}</div>`:''}
     <div class="row" style="padding-top:.4rem;border-top:1px solid var(--line)">
       <button class="btn small" type="button" id="edit-rsvp">Change my RSVP</button>
       <button class="btn link small" type="button" id="sign-out">Not you, ${esc(first)}?</button>
@@ -356,6 +386,25 @@ async function restore(){
   if(q.get('e')&&q.get('t')){ me={email:q.get('e').toLowerCase(),token:q.get('t')}; LS.set('m40.me',me); history.replaceState(null,'',location.pathname+(location.hash||'#rsvp')) }
   if(!me) return;
   try{ const res=await api('get',me); if(res.ok){ myRsvp=res.rsvp } else if(res.error==='not_found'){ LS.del('m40.me'); me=null } }catch(e){}
+}
+
+/* ---------- Who's coming: name, how they know Mark, and a short bio. No email or phone. ---------- */
+const AV=6, initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
+async function loadCrew(){
+  const grid=$('#crew-grid'); if(!grid) return;
+  const note=$('#crew-note'), count=$('#crew-count');
+  try{
+    const res=await api('crew');
+    if(!res.ok) throw new Error('crew');
+    const list=res.crew||[];
+    if(note){ note.hidden=!res.preview; if(res.preview) note.textContent='Preview: this list is saved in this browser only, until the RSVP server is connected.'; }
+    if(count) count.textContent=list.length?`${list.length} ${list.length===1?'intro is':'intros are'} up so far`:'';
+    grid.innerHTML=list.length?list.map((g,i)=>{
+      const tag=CIRCLE[g.circle]||'';
+      const how=[tag,g.how].filter(Boolean).join(' · ');
+      return `<li class="crew-card a${i%AV}"><span class="crew-av" aria-hidden="true">${esc(initials(g.name))}</span><div><h3>${esc(g.name)}</h3>${how?`<p class="crew-how">${esc(how)}</p>`:''}<p class="crew-bio">${esc(g.bio)}</p></div></li>`;
+    }).join(''):'<li class="crew-empty">No intros yet. RSVP below and be the first. A name, how you know Mark, and a line about you.</li>';
+  }catch(e){ if(note){ note.hidden=false; note.textContent='Couldn’t load the guest list right now. Try refreshing in a minute.'; } }
 }
 
 /* ---------- vote: name + option, results hidden until the host closes it ---------- */
@@ -467,9 +516,10 @@ async function loadAdmin(key){
         </tbody></table></div></details></div>
       <div class="stack"><h3>Heads per night</h3><div class="nights">${nights.map((d,i)=>`<div class="night"><span class="mono">${esc(fmt(d,{weekday:'short',day:'numeric'}))}</span><div class="track"><div class="fill" style="width:${per[i]/max*100}%"></div></div><span class="mono">${per[i]}</span></div>`).join('')}</div></div>
       <div class="stack"><h3>Dietary</h3><p>${Object.keys(diet).length?Object.entries(diet).map(([k,v])=>`${esc(k)} <b class="mono">${v}</b>`).join(' · '):'<span class="muted">Nothing flagged yet.</span>'}</p>
-        ${yes.filter(r=>r.dietaryNotes).map(r=>`<p class="small"><b>${esc(r.name)}:</b> ${esc(r.dietaryNotes)}</p>`).join('')}</div>
+        ${yes.filter(r=>r.dietaryNotes).map(r=>`<p class="small"><b>${esc(r.name)}:</b> ${esc(r.dietaryNotes)}</p>`).join('')}
+        <details><summary>Intros (${yes.filter(r=>r.bio||r.contribution).length})</summary>${yes.filter(r=>r.bio||r.knowMark||r.contribution).map(r=>`<p class="small"><b>${esc(r.name)}</b> · ${esc(CIRCLE[r.circle]||'—')}${r.knowMark?` · ${esc(r.knowMark)}`:''}<br>${esc(r.bio||r.contribution||'')}</p>`).join('')||'<p class="muted small">None yet.</p>'}</details></div>
       <div class="stack"><h3>Everyone</h3><div class="table-wrap"><table class="list"><thead><tr><th>Name</th><th>Status</th><th>Dates</th><th>Email</th><th>WhatsApp</th><th>Notes</th></tr></thead><tbody>
-        ${all.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.attending==='yes'?'<span class="chip ok">Going</span>':'<span class="chip">No</span>'}</td><td class="mono">${r.attending==='yes'?esc(fmtShort(r.arrive)+'–'+fmtShort(r.depart)):'—'}</td><td>${esc(r.email)}</td><td>${esc(r.phone||'')}</td><td class="wrap">${esc(r.notes||'')}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">No RSVPs yet.</td></tr>'}
+        ${all.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.attending==='yes'?'<span class="chip ok">Going</span>':'<span class="chip">No</span>'}</td><td class="mono">${r.attending==='yes'?esc(fmtShort(r.arrive)+'–'+fmtShort(r.depart)):'—'}${r.attending==='yes'?`<br><span class="small">${esc(MEET[r.meet]||'—')} · ${esc(STAY[r.stay]||'—')}</span>`:''}</td><td>${esc(r.email)}</td><td>${esc(r.phone||'')}</td><td class="wrap">${esc(r.notes||'')}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">No RSVPs yet.</td></tr>'}
       </tbody></table></div></div>
       <div class="row"><button class="btn small" type="button" id="dl-json">Download JSON</button><button class="btn small" type="button" id="copy-emails">Copy guest emails</button></div>`;
     $('#dl-json').onclick=()=>{ const url=URL.createObjectURL(new Blob([JSON.stringify(all.map(({token,...r})=>r),null,2)],{type:'application/json'})); const a=document.createElement('a'); a.href=url; a.download='rsvps.json'; document.body.append(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},1500) };
@@ -808,5 +858,18 @@ renderCards();
 startAtTop(); plant(); pageMonkeys(); coverMap(); wireForm(); wireVote(); renderVote(); renderTimeline(); renderRsvp(); renderBar(); tick();
 setInterval(tick,1000);
 routeAdmin();
-restore().then(renderAll); loadVote();
+function wireLightbox(){
+  const box=$('#lightbox'); if(!box) return;
+  const img=box.querySelector('img'), cap=box.querySelector('p');
+  $$('.shot a').forEach(a=>a.addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0) return;
+    e.preventDefault();
+    const pic=a.querySelector('img');
+    img.src=a.getAttribute('href'); img.alt=pic?pic.alt:'';
+    cap.textContent=(a.closest('figure').querySelector('h3')||{}).textContent||'';
+    if(typeof box.showModal==='function') box.showModal();
+  }));
+}
+wireLightbox();
+restore().then(()=>{ renderAll(); loadCrew() }); loadVote();
 })();
